@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+<div class="container mt-4" style="max-width: 600px;">
+    <h2>{% if carrera and carrera.id %}Editar Carrera{% else %}Nueva Carrera{% endif %}</h2>
+
+    {% if error %}
+    <div class="alert alert-danger" role="alert">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <form method="POST">
+        <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre de la Carrera</label>
+            <input type="text" name="nombre" value="{{ carrera.nombre if carrera else '' }}" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label for="descripcion" class="form-label">Descripción</label>
+            <textarea name="descripcion" class="form-control" rows="3">{{ carrera.descripcion if carrera else '' }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a href="/carreras" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

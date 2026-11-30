@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block titulo %}Listado de Estudiantes{% endblock %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="fw-bold mb-1">Gestión de Estudiantes</h2>
+        <!-- CONTADOR DE ESTUDIANTES ENCONTRADOS -->
+        <span class="badge bg-primary fs-6">
+            Total encontrados: {{ estudiantes|length }}
+        </span>
+    </div>
+    <a href="/estudiantes/nuevo" class="btn btn-success">
+        + Nuevo Estudiante
+    </a>
+</div>
+
+<!-- Buscador y Filtro Combinado -->
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <form method="GET" action="/estudiantes" class="row g-3 align-items-center">
+            <div class="col-md-5">
+                <input type="text" name="q" class="form-control" placeholder="Buscar por apellido o correo..." value="{{ q or '' }}">
+            </div>
+            <div class="col-md-4">
+                <select name="carrera_id" class="form-select">
+                    <option value="">-- Todas las Carreras --</option>
+                    {% for c in carreras %}
+                        <option value="{{ c.id }}" {% if carrera_id_sel == c.id %}selected{% endif %}>
+                            {{ c.nombre }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-primary w-100">Buscar / Filtrar</button>
+                {% if q or carrera_id_sel %}
+                    <a href="/estudiantes" class="btn btn-outline-secondary">Limpiar</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover table-striped mb-0 align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>N°</th>
+                    <th>Nombre Completo</th>
+                    <th>Correo Electrónico</th>
+                    <th>Carrera</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for estudiante in estudiantes %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td class="fw-bold">{{ estudiante.nombre }} {{ estudiante.apellido }}</td>
+                    <td>{{ estudiante.correo }}</td>
+                    <td><span class="badge bg-secondary">{{ estudiante.carrera }}</span></td>
+                    <td class="text-end">
+                        <a href="/estudiantes/{{ estudiante.id }}/editar" class="btn btn-sm btn-warning me-1">Editar</a>
+                        <form action="/estudiantes/{{ estudiante.id }}/eliminar" method="POST" class="d-inline" onsubmit="return confirm('¿Estás seguro de eliminar este estudiante?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-4">No se encontraron estudiantes.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

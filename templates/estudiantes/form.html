@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ 'Editar Estudiante' if estudiante else 'Nuevo Estudiante' }}{% endblock %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">{{ 'Editar Estudiante' if estudiante else 'Registrar Nuevo Estudiante' }}</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {% if error %}
+                        <div class="alert alert-danger mb-3">{{ error }}</div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label">Nombre</label>
+                        <input type="text" name="nombre" id="nombre" value="{{ estudiante.nombre if estudiante else '' }}" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="apellido" class="form-label">Apellido</label>
+                        <input type="text" name="apellido" id="apellido" value="{{ estudiante.apellido if estudiante else '' }}" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="correo" class="form-label">Correo Electrónico</label>
+                        <input type="email" name="correo" id="correo" value="{{ estudiante.correo if estudiante else '' }}" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="carrera_id" class="form-label">Carrera</label>
+                        <select name="carrera_id" id="carrera_id" class="form-select" required>
+                            <option value="">-- Seleccione una carrera --</option>
+                            {% for carrera in carreras %}
+                                <option value="{{ carrera.id }}" 
+                                        {% if estudiante and estudiante.carrera_id == carrera.id %}selected{% endif %}>
+                                    {{ carrera.nombre }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Guardar Estudiante</button>
+                    <a href="/estudiantes" class="btn btn-secondary">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

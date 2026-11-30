@@ -1,0 +1,34 @@
+PRACTICA 2 - WEB 3
+
+DESCRIPCIÓN:
+Sistema Web de Gestión Académica para la administración de Carreras y Estudiantes desarrollado en Python con Flask y MySQL.
+
+INSTRUCCIONES DE EJECUCIÓN:
+
+Paso 1: Configurar la Base de Datos en phpMyAdmin
+------------------------------------------------
+1. Abre phpMyAdmin en tu navegador
+2. Importa el archivo academico.sql incluido en el proyecto o crea la base de datos `academico` e impleméntalo desde la pestaña SQL.
+
+Paso 2: Configurar la Conexión a la BD
+--------------------------------------
+Verifica las credenciales en db.py:
+- host: 'localhost'
+- user: 'root'
+- password: ''
+- database: 'academico'
+
+Paso 3: Crear el Entorno Virtual e Instalar Dependencias
+--------------------------------------------------------
+Abre una terminal en la carpeta raíz del proyecto y ejecuta:
+
+    python -m venv venv
+    .\venv\Scripts\activate
+    pip install -r requirements.txt
+
+Paso 4: Iniciar la Aplicación Web
+---------------------------------
+Con el entorno virtual activo, hay que ejecutar:
+    python app.py
+
+
